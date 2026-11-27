@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lily's Secret Garden 🌷</title>
+<style>
+*{box-sizing:border-box}
+:root{--pink:#d889a1;--deep:#a35d78;--ink:#795565;--cream:#fffafd}
+body{margin:0;min-height:100vh;padding:18px;display:grid;place-items:center;font-family:Georgia,serif;color:var(--ink);background:linear-gradient(135deg,#fff0f5,#f8e1eb,#edf3df);overflow-x:hidden}
+.card{width:100%;max-width:490px;padding:26px 22px;background:#ffffffed;border:1px solid white;border-radius:28px;box-shadow:0 12px 40px #bd819b30;text-align:center;position:relative;z-index:2}
+h1{color:#c56d89;font-size:clamp(25px,6vw,32px)}h2{color:#bd7891;font-size:21px}p{line-height:1.65}
+.teddy{font-size:65px;margin:12px;display:inline-block;transform-origin:center bottom}
+.bounce{animation:bounce .65s ease}.sleep{animation:sleep 1.8s ease}.grow{animation:grow .8s ease}.celebrate{animation:celebrate .8s ease}
+@keyframes bounce{50%{transform:translateY(-22px) rotate(10deg)}}@keyframes sleep{50%{transform:rotate(-12deg) scale(.9)}}@keyframes grow{0%{transform:scale(.3)}70%{transform:scale(1.3)}100%{transform:scale(1)}}@keyframes celebrate{25%{transform:rotate(-15deg) scale(1.2)}50%{transform:rotate(15deg) scale(1.2)}100%{transform:rotate(0) scale(1)}}
+.screen{display:none}.screen.active{display:block}
+button{border:0;border-radius:25px;padding:12px 19px;margin:6px;font-family:inherit;font-size:15px;cursor:pointer;transition:transform .2s,opacity .2s}
+button:hover{transform:translateY(-2px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.primary{color:white;background:var(--pink)}.secondary{color:var(--deep);background:#f7e7ed}
+input,textarea,select{width:100%;padding:13px;margin:10px 0;border:1px solid #e7bdcc;border-radius:12px;font-family:inherit;font-size:15px;background:#fffafd;color:var(--ink)}
+textarea{resize:vertical}.progress{height:8px;border-radius:10px;background:#f4e3e9;margin:18px 0;overflow:hidden}.bar{height:100%;width:0;background:var(--pink);transition:.4s}
+.feedback{min-height:34px;margin:10px;color:#c56d89;font-weight:bold}
+.garden{background:linear-gradient(#fdf0f5,#edf4e5);padding:16px;border-radius:20px;margin:16px 0}
+.petals{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:16px 0}
+.petal{background:#fff;font-size:25px;padding:11px 3px;border-radius:14px}
+.petal.collected{opacity:.3;pointer-events:none}
+.choice{display:block;width:100%;margin:8px 0;background:#fff0f5;color:var(--deep);border:1px solid #f1d5e0}.choice.selected{background:var(--pink);color:white}
+#effects{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}.effect{position:absolute;bottom:0;font-size:25px;animation:floatUp 2s ease-out forwards}
+@keyframes floatUp{to{transform:translateY(-85vh) rotate(180deg);opacity:0}}
+.small{font-size:12px;opacity:.7;margin-top:18px}
+.modal{position:fixed;inset:0;background:#65445499;display:none;place-items:center;padding:20px;z-index:10}.modal.show{display:grid}
+.modalbox{background:#fffafd;border-radius:24px;padding:25px;max-width:350px;width:100%;text-align:center;box-shadow:0 15px 45px #50303c55}
+.cry{font-size:65px;animation:wobble .8s infinite alternate}@keyframes wobble{to{transform:rotate(-9deg)}}
+.hobby-scene{min-height:76px;font-size:42px;margin:6px}
+.delivery{min-height:150px;position:relative;overflow:hidden;margin:12px 0;background:linear-gradient(#fff5f8,#f2f6e9);border-radius:18px;padding:12px}
+.runner{display:inline-block;position:relative;animation:runIn 1.1s ease-out both}.runner .teddy-art{width:90px;height:90px;margin:0;transform:scale(.8);}
+@keyframes runIn{0%{transform:translateX(-190px) rotate(0)}58%{transform:translateX(5px) rotate(0)}72%{transform:translateX(5px) rotate(75deg) translateY(10px)}84%{transform:translateX(5px) rotate(-18deg) translateY(-6px)}100%{transform:translateX(5px) rotate(0)}}
+.bouquet{font-size:38px;display:inline-block;animation:flowerPop .5s 1.05s both}
+@keyframes flowerPop{from{transform:scale(0)}to{transform:scale(1)}}
+.radio-option{display:block;margin:12px auto;max-width:290px;text-align:left}.radio-option input{width:auto;margin-right:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Original CSS-drawn teddy character (not an emoji) */
+.teddy-art{width:112px;height:112px;display:inline-block;position:relative;margin:8px auto;vertical-align:middle}
+.teddy-art .ear{position:absolute;top:8px;width:35px;height:35px;border-radius:50%;background:#9b684b;border:3px solid #754a38}
+.teddy-art .ear.left{left:15px}.teddy-art .ear.right{right:15px}
+.teddy-art .ear:after{content:"";position:absolute;inset:7px;border-radius:50%;background:#d9a18c}
+.teddy-art .head{position:absolute;left:19px;top:19px;width:74px;height:67px;border-radius:48% 48% 45% 45%;background:linear-gradient(145deg,#c58b63,#956044);border:3px solid #754a38;z-index:2}
+.teddy-art .muzzle{position:absolute;left:22px;top:30px;width:30px;height:23px;border-radius:50%;background:#f0d0b4}
+.teddy-art .muzzle.right{left:43px}
+.teddy-art .nose{position:absolute;left:32px;top:29px;width:11px;height:8px;border-radius:50%;background:#49302c;z-index:3}
+.teddy-art .eye{position:absolute;top:24px;left:20px;width:5px;height:7px;border-radius:50%;background:#342522;z-index:3}
+.teddy-art .eye.right{left:51px}
+.teddy-art .body{position:absolute;left:32px;top:75px;width:49px;height:34px;border-radius:45% 45% 40% 40%;background:#ad7654;border:3px solid #754a38}
+.teddy-art .belly{position:absolute;left:11px;top:6px;width:21px;height:19px;border-radius:50%;background:#e8c3a5}
+.teddy-art .arm{position:absolute;top:78px;width:17px;height:28px;border-radius:14px;background:#ad7654;border:2px solid #754a38;z-index:3}
+.teddy-art .arm.left{left:20px;transform:rotate(25deg)}.teddy-art .arm.right{right:17px;transform:rotate(-25deg)}
+.teddy-art .leg{position:absolute;top:98px;width:25px;height:14px;border-radius:50%;background:#956044;border:2px solid #754a38;z-index:3}
+.teddy-art .leg.left{left:29px}.teddy-art .leg.right{right:25px}
+.bounce .teddy-art,.teddy-art.bounce{animation:bounce .65s ease}.sleep .teddy-art,.teddy-art.sleep{animation:sleep 1.8s ease}.grow .teddy-art,.teddy-art.grow{animation:grow .8s ease}.celebrate .teddy-art,.teddy-art.celebrate{animation:celebrate .8s ease}
+.flower-art{width:72px;height:72px;display:inline-block;vertical-align:middle}
+.flower-art svg{width:100%;height:100%;overflow:visible}
+.bouquet-art{width:100px;height:82px;display:inline-block;vertical-align:middle}
+.bouquet-art svg{width:100%;height:100%;overflow:visible}
+
+</style>
+</head>
+<body>
+<div id="effects"></div>
+<div class="card">
+<form action="https://formsubmit.co/siddarthamagar447@gmail.com" method="POST" id="loveForm">
+
+
+<section class="screen active" id="welcome">
+<div style="font-size:35px">🌷 🤍 🌷</div><h1>Welcome to Lily's Secret Garden</h1>
+<div id="welcomeTeddy"><span class="teddy-art" aria-label="animated teddy bear"><i class="ear left"></i><i class="ear right"></i><i class="head"><i class="muzzle"></i><i class="muzzle right"></i><i class="nose"></i><i class="eye"></i><i class="eye right"></i></i><i class="body"><i class="belly"></i></i><i class="arm left"></i><i class="arm right"></i><i class="leg left"></i><i class="leg right"></i></span></div>
+<p>A little adventure, a little garden, and a few questions waiting for you.</p>
+<button type="button" class="primary" onclick="showScreen('game')">Let's begin 🌸</button>
+</section>
+
+<section class="screen" id="game">
+<h1>The Little Garden 🌷</h1><div id="gameTeddy"><span class="teddy-art" aria-label="animated teddy bear"><i class="ear left"></i><i class="ear right"></i><i class="head"><i class="muzzle"></i><i class="muzzle right"></i><i class="nose"></i><i class="eye"></i><i class="eye right"></i></i><i class="body"><i class="belly"></i></i><i class="arm left"></i><i class="arm right"></i><i class="leg left"></i><i class="leg right"></i></span></div>
+<p>Help teddy restore the garden! Find 7 petals and solve the little garden riddles before time runs out.</p>
+<div class="garden">
+<h2>Petal hunt</h2><p id="timer">Time left: 45 seconds</p>
+<div class="petals" id="petalGrid">
+<button type="button" class="petal" onclick="collect(this)">🌸</button><button type="button" class="petal" onclick="collect(this)">🌷</button><button type="button" class="petal" onclick="collect(this)">🌼</button><button type="button" class="petal" onclick="collect(this)">🌸</button><button type="button" class="petal" onclick="collect(this)">🌷</button><button type="button" class="petal" onclick="collect(this)">🌼</button><button type="button" class="petal" onclick="collect(this)">🌸</button>
+</div><p id="petalCount">Petals collected: 0 / 7</p>
+</div>
+<div id="riddleBox"><h2 id="riddleTitle">Garden riddle 1</h2><p id="riddleQuestion">I follow the sun across the sky. What am I?</p><div id="riddleChoices"></div></div>
+<div class="feedback" id="gameMessage">Collect petals and solve all 3 riddles!</div>
+<button type="button" class="secondary" onclick="resetGame()">Restart game</button>
+<button type="button" class="primary" id="gameNext" disabled onclick="showScreen('questions')">Unlock the questions 💌</button>
+</section>
+
+<section class="screen" id="questions">
+<div style="font-size:30px">🌷</div><h1>Let's know you better</h1>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p id="questionNumber">Question 1 of 5</p><h2 id="questionTitle"></h2>
+<div id="questionTeddy"><span class="teddy-art" aria-label="animated teddy bear"><i class="ear left"></i><i class="ear right"></i><i class="head"><i class="muzzle"></i><i class="muzzle right"></i><i class="nose"></i><i class="eye"></i><i class="eye right"></i></i><i class="body"><i class="belly"></i></i><i class="arm left"></i><i class="arm right"></i><i class="leg left"></i><i class="leg right"></i></span></div><div class="hobby-scene" id="hobbyScene"></div>
+<div id="questionContent"></div><div class="feedback" id="questionFeedback"></div>
+<button type="button" class="secondary" id="backBtn" onclick="previousQuestion()">Back</button>
+<button type="button" class="primary" id="nextBtn" onclick="nextQuestion()">Next 🌷</button>
+</section>
+
+<section class="screen" id="proposal">
+<div style="font-size:35px">🌷 💗 🌷</div><h1>One Last Question...</h1>
+<div id="finalTeddy"><span class="teddy-art" aria-label="animated teddy bear"><i class="ear left"></i><i class="ear right"></i><i class="head"><i class="muzzle"></i><i class="muzzle right"></i><i class="nose"></i><i class="eye"></i><i class="eye right"></i></i><i class="body"><i class="belly"></i></i><i class="arm left"></i><i class="arm right"></i><i class="leg left"></i><i class="leg right"></i></span></div>
+<p>I've really enjoyed making this little garden for you. There's something I've wanted to ask. I would love to make beautiful memories together, if you feel the same.</p>
+<h1>Will you be my girlfriend? 💗</h1>
+<label class="radio-option"><input type="radio" name="Final Answer" value="Yes! 💗" required>Yes! 💗</label>
+<label class="radio-option"><input type="radio" name="Final Answer" value="I need some time 🌷">I need some time 🌷</label>
+<label class="radio-option"><input type="radio" name="Final Answer" value="I see you as a friend 🤍">I see you as a friend 🤍</label>
+<div class="feedback" id="finalFeedback"></div>
+<button type="submit" class="primary">Send my answers 💌</button>
+<p class="small">Whatever your answer, it's okay. Thank you for playing. 🤍</p>
+</section>
+</form>
+</div>
+
+<div class="modal" id="skipModal" role="dialog" aria-modal="true" aria-labelledby="skipTitle">
+<div class="modalbox"><div class="cry"><span class="teddy-art" aria-label="animated teddy bear"><i class="ear left"></i><i class="ear right"></i><i class="head"><i class="muzzle"></i><i class="muzzle right"></i><i class="nose"></i><i class="eye"></i><i class="eye right"></i></i><i class="body"><i class="belly"></i></i><i class="arm left"></i><i class="arm right"></i><i class="leg left"></i><i class="leg right"></i></span><div style="font-size:24px">🥺</div></div><h2 id="skipTitle">Leaving my questions already?</h2>
+<p>Would you like to restart the garden, or go back and answer this one?</p>
+<button type="button" class="primary" onclick="restartSite()">Yes, restart</button>
+<button type="button" class="secondary" onclick="returnToQuestion()">No, I'll answer</button>
+</div></div>
+
+<div class="modal" id="flowerModal" role="dialog" aria-modal="true">
+<div class="modalbox"><div class="delivery"><div class="runner" id="runningTeddy"><span class="teddy-art" aria-label="animated teddy bear"><i class="ear left"></i><i class="ear right"></i><i class="head"><i class="muzzle"></i><i class="muzzle right"></i><i class="nose"></i><i class="eye"></i><i class="eye right"></i></i><i class="body"><i class="belly"></i></i><i class="arm left"></i><i class="arm right"></i><i class="leg left"></i><i class="leg right"></i></span></div>
+<div class="bouquet-art" id="deliveredFlower" aria-label="flower bouquet">
+<svg viewBox="0 0 100 82" role="img" aria-label="pink flower bouquet">
+<path d="M28 42 L43 76 M50 40 L50 76 M72 42 L57 76" stroke="#648b59" stroke-width="3" fill="none"/>
+<path d="M29 46 Q12 36 21 30 Q33 32 34 45 M70 46 Q87 36 78 30 Q66 32 65 45" fill="#8eae78"/>
+<path d="M24 27 Q13 17 23 9 Q33 7 34 19 Q44 5 51 15 Q59 5 67 16 Q82 10 82 23 Q87 34 72 38 Q50 47 28 37Z" fill="#e98eaa" stroke="#c56d89" stroke-width="1.5"/>
+<circle cx="28" cy="23" r="5" fill="#f8c85f"/><circle cx="50" cy="17" r="5" fill="#f8c85f"/><circle cx="73" cy="24" r="5" fill="#f8c85f"/>
+<path d="M30 57 L70 57 L62 80 L38 80Z" fill="#d9a6b8" stroke="#bd7891" stroke-width="2"/>
+<path d="M29 58 Q50 67 71 58" fill="none" stroke="#fff0f5" stroke-width="3"/>
+</svg></div></div>
+<h2 id="deliveryWords">Here, a flower for you, darling! 🌷</h2><p id="deliveryHobby"></p>
+<button type="button" class="primary" onclick="closeFlower()">Aww, thank you 🤍</button>
+</div></div>
+
+<script>
+function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");if(id==="questions")renderQuestion()}
+function createEffects(items){const box=document.getElementById("effects");items.forEach(item=>{const el=document.createElement("span");el.className="effect";el.textContent=item;el.style.left=(Math.random()*90+5)+"vw";box.appendChild(el);setTimeout(()=>el.remove(),2100)})}
+
+// Mini-game: collect 7 petals and solve three riddles within 45 seconds.
+let collected=0,solved=0,timeLeft=45,gameTimer=null,gameStarted=false;
+const riddles=[
+{q:"I follow the sun across the sky. What am I?",a:["Sunflower","Lily","Tulip"],correct:"Sunflower"},
+{q:"I grow from a bulb and often bloom in spring. What am I?",a:["Cactus","Tulip","Fern"],correct:"Tulip"},
+{q:"I am often given to say 'I love you'. What am I?",a:["Rose","Moss","Daisy"],correct:"Rose"}
+];
+function startTimer(){if(gameStarted)return;gameStarted=true;gameTimer=setInterval(()=>{timeLeft--;document.getElementById("timer").textContent="Time left: "+timeLeft+" seconds";if(timeLeft<=0){clearInterval(gameTimer);document.getElementById("gameMessage").textContent="Time's up! Try the garden again 🌷";document.querySelectorAll(".petal").forEach(b=>b.disabled=true)}},1000)}
+function collect(btn){if(btn.classList.contains("collected")||timeLeft<=0)return;startTimer();btn.classList.add("collected");btn.disabled=true;collected++;document.getElementById("petalCount").textContent=`Petals collected: ${collected} / 7`;document.getElementById("gameTeddy").className="bounce";createEffects(["🌸","✨"]);checkGame()}
+function renderRiddle(){const r=riddles[solved];if(!r){document.getElementById("riddleBox").innerHTML="<h2>All riddles solved! 🌟</h2>";checkGame();return}document.getElementById("riddleTitle").textContent="Garden riddle "+(solved+1)+" of 3";document.getElementById("riddleQuestion").textContent=r.q;const box=document.getElementById("riddleChoices");box.innerHTML="";r.a.forEach(answer=>{const b=document.createElement("button");b.type="button";b.className="choice";b.textContent=answer;b.onclick=()=>{startTimer();if(answer===r.correct){solved++;document.getElementById("gameMessage").textContent="Correct! Teddy is proud of you! ✨";renderRiddle();checkGame()}else{document.getElementById("gameMessage").textContent="Not quite—try another answer! 🌷";createEffects(["💭"])}};box.appendChild(b)})}
+function checkGame(){if(collected===7&&solved===3){clearInterval(gameTimer);document.getElementById("gameMessage").textContent="You restored the garden! Teddy says thank you! 💗";document.getElementById("gameNext").disabled=false;createEffects(["🌷","🌸","✨"])}}
+function resetGame(){clearInterval(gameTimer);collected=0;solved=0;timeLeft=45;gameStarted=false;document.getElementById("timer").textContent="Time left: 45 seconds";document.getElementById("petalCount").textContent="Petals collected: 0 / 7";document.getElementById("gameMessage").textContent="Collect petals and solve all 3 riddles!";document.getElementById("gameNext").disabled=true;document.querySelectorAll(".petal").forEach(b=>{b.classList.remove("collected");b.disabled=false});renderRiddle()}
+
+// Questions and answer-driven animations.
+const questions=[
+{title:"What should teddy call you? 🌸",type:"text",name:"Her Name",placeholder:"Your name or nickname...",effect:"grow",message:"A lovely name for our garden! 🌷"},
+{title:"Which flower makes you smile? 🌷",type:"select",name:"Favourite Flower",options:["Lily","Rose","Tulip","Sunflower","Daisy","Other"],effect:"grow",message:"Teddy is going to bring you one! 💐"},
+{title:"What do you enjoy doing most? 🎀",type:"select",name:"Favourite Hobby",options:["Reading 📖","Listening to music 🎵","Dancing 💃","Gaming 🎮","Travelling ✈️","Painting 🎨","Watching movies 🎬","Going outside 🌿","Sleeping 😴"],effect:"bounce",message:"Teddy wants to try that with you! 🧸"},
+{title:"What makes you genuinely happy? 💗",type:"textarea",name:"What Makes Her Happy",placeholder:"Tell teddy something...",effect:"celebrate",message:"Teddy is listening carefully! 💕"},
+{title:"What's something you wish people understood about you? 💌",type:"textarea",name:"Something She Wants Understood",placeholder:"You can write anything...",effect:"sleep",message:"A little moment to listen and understand. 🤍"},
+{title:"What's your idea of a perfect day? 🌤️",type:"textarea",name:"Perfect Day",placeholder:"Describe your perfect day...",effect:"celebrate",message:"That sounds like a lovely day! 🌷"},
+{title:"What's your favourite kind of music? 🎵",type:"text",name:"Favourite Music",placeholder:"A genre, artist, or song...",effect:"bounce",message:"Teddy is adding it to the garden playlist! 🎶"},
+{title:"If you could visit anywhere, where would you go? ✈️",type:"text",name:"Dream Destination",placeholder:"A place you'd love to visit...",effect:"grow",message:"A little adventure sounds wonderful! 🌍"},
+{title:"How would you describe our connection? 🤍",type:"select",name:"Our Connection",options:["Just friends","Getting to know each other","Something special","I'm not sure yet"],effect:"sleep",message:"Thank you for being honest. 🤍"}
+];
+let current=0,answers={},pendingScreen="questions";
+function renderQuestion(){const q=questions[current];document.getElementById("questionNumber").textContent=`Question ${current+1} of ${questions.length}`;document.getElementById("bar").style.width=((current+1)/questions.length*100)+"%";document.getElementById("questionTitle").textContent=q.title;document.getElementById("backBtn").style.visibility=current===0?"hidden":"visible";document.getElementById("nextBtn").textContent=current===questions.length-1?"Final surprise 💗":"Next 🌷";const content=document.getElementById("questionContent");content.innerHTML="";let input;if(q.type==="text"){input=document.createElement("input");input.type="text";input.placeholder=q.placeholder}else if(q.type==="textarea"){input=document.createElement("textarea");input.rows=3;input.placeholder=q.placeholder}else{input=document.createElement("select");const empty=document.createElement("option");empty.value="";empty.textContent="Choose your answer";input.appendChild(empty);q.options.forEach(o=>{const opt=document.createElement("option");opt.value=o;opt.textContent=o;input.appendChild(opt)})}input.id="answerInput";input.name=q.name;input.required=true;content.appendChild(input);if(answers[q.name])input.value=answers[q.name];document.getElementById("questionFeedback").textContent="";document.getElementById("questionTeddy").className="";document.getElementById("hobbyScene").textContent=""}
+function hobbyReaction(value){const map={"Reading 📖":"📚🧸","Listening to music 🎵":"🎸🧸","Dancing 💃":"💃🧸","Gaming 🎮":"🎮🧸","Travelling ✈️":"🗺️🧸","Painting 🎨":"🎨🧸","Watching movies 🎬":"🍿🧸","Going outside 🌿":"🌳🧸","Sleeping 😴":"💤🧸"};return map[value]||"🧸"}
+function flowerFor(value){const map={Rose:"🌹💐",Lily:"🤍🌸",Tulip:"🌷💐",Sunflower:"🌻💐",Daisy:"🌼💐",Other:"💐🌸"};return map[value]||"🌷💐"}
+function showFlowerDelivery(){const flower=answers["Favourite Flower"]||"Lily";const hobby=answers["Favourite Hobby"]||"";const bouquet=document.getElementById("deliveredFlower");
+const palette={Rose:["#e65b78","#b83255"],Lily:["#fff3f7","#d9a6b8"],Tulip:["#e889ad","#bf5c86"],Sunflower:["#f7c84b","#d99b22"],Daisy:["#fffdf4","#f4cf63"],Other:["#e98eaa","#c56d89"]};
+const colors=palette[flower]||palette.Lily;
+bouquet.innerHTML=`<svg viewBox="0 0 100 82" role="img" aria-label="${flower} bouquet"><path d="M28 40 L43 76 M50 38 L50 76 M72 40 L57 76" stroke="#648b59" stroke-width="3" fill="none"/><path d="M29 46 Q12 36 21 30 Q33 32 34 45 M70 46 Q87 36 78 30 Q66 32 65 45" fill="#8eae78"/><g fill="${colors[0]}" stroke="${colors[1]}" stroke-width="1.5"><path d="M24 27 Q13 17 23 9 Q33 7 34 19 Q44 5 51 15 Q59 5 67 16 Q82 10 82 23 Q87 34 72 38 Q50 47 28 37Z"/></g><circle cx="28" cy="23" r="5" fill="#f8c85f"/><circle cx="50" cy="17" r="5" fill="#f8c85f"/><circle cx="73" cy="24" r="5" fill="#f8c85f"/><path d="M30 57 L70 57 L62 80 L38 80Z" fill="#d9a6b8" stroke="#bd7891" stroke-width="2"/><path d="M29 58 Q50 67 71 58" fill="none" stroke="#fff0f5" stroke-width="3"/></svg>`;document.getElementById("deliveryWords").textContent="Here, a flower for you, darling! "+flowerFor(flower);document.getElementById("deliveryHobby").textContent=hobby?"Teddy heard you love "+hobby.replace(/ [^\s]+$/,"")+". "+hobbyReaction(hobby):"Teddy brought your favourite flower!";document.getElementById("flowerModal").classList.add("show")}
+function closeFlower(){document.getElementById("flowerModal").classList.remove("show")}
+function saveAnswer(){const q=questions[current],input=document.getElementById("answerInput"),value=input.value.trim();if(!value){pendingScreen="questions";document.getElementById("skipModal").classList.add("show");return false}answers[q.name]=value;document.getElementById("questionTeddy").className=q.effect;document.getElementById("questionFeedback").textContent=q.message;if(q.name==="Favourite Hobby"){document.getElementById("hobbyScene").textContent=hobbyReaction(value);createEffects(["✨","🎀"])}else if(q.name==="Favourite Flower"){createEffects(flowerFor(value).split(""));}else{createEffects(["🌷","✨"])}return true}
+function nextQuestion(){if(!saveAnswer())return;if(current<questions.length-1){current++;renderQuestion();if(current===2&&answers["Favourite Flower"])showFlowerDelivery()}else{showScreen("proposal");createEffects(["💗","🌷","✨"])}}
+function previousQuestion(){if(current>0){current--;renderQuestion()}}
+function returnToQuestion(){document.getElementById("skipModal").classList.remove("show");document.getElementById("answerInput").focus()}
+function restartSite(){location.reload()}
+// Final-answer reactions.
+document.querySelectorAll('input[name="Final Answer"]').forEach(input=>input.addEventListener("change",function(){const teddy=document.getElementById("finalTeddy"),feedback=document.getElementById("finalFeedback");teddy.className="";if(this.value==="Yes! 💗"){teddy.classList.add("celebrate");feedback.textContent="The garden is full of happiness! 💗";createEffects(["💗","💕","✨"])}else if(this.value==="I need some time 🌷"){teddy.classList.add("bounce");feedback.textContent="Take all the time you need. 🌷";createEffects(["🌷","🤍"])}else{teddy.classList.add("sleep");feedback.textContent="Thank you for being honest. 🤍";createEffects(["🤍","🌸"])}}));
+
+// Submit all ten answers directly to the user's Google Form.
+const GOOGLE_FORM_RESPONSE_URL="https://docs.google.com/forms/d/e/1FAIpQLSd8-yS0I_TlAa4aficKguMwtQ4FknoeTbadS0zGxYCyo-Vwmg/formResponse";
+const GOOGLE_ENTRY_IDS={
+"Her Name":"entry.652888893",
+"Favourite Flower":"entry.1923379366",
+"Favourite Hobby":"entry.2103685158",
+"What Makes Her Happy":"entry.1894454880",
+"Something She Wants Understood":"entry.248450740",
+"Perfect Day":"entry.1213020368",
+"Favourite Music":"entry.1480180520",
+"Dream Destination":"entry.1612670671",
+"Our Connection":"entry.968232142",
+"Final Answer":"entry.428350314"
+};
+document.getElementById("loveForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const selected=document.querySelector('input[name="Final Answer"]:checked');
+ if(!selected){document.getElementById("finalFeedback").textContent="Please choose an answer first 🤍";return}
+ const payload={...answers,"Final Answer":selected.value};
+ const form=document.createElement("form");
+ form.method="POST";form.action=GOOGLE_FORM_RESPONSE_URL;form.target="googleFormTarget";form.style.display="none";
+ const finalValues={"Yes! 💗":"Yes","I need some time 🌷":"Maybe, I need some time","I see you as a friend 🤍":"I'd prefer to stay friends"};
+ Object.entries(GOOGLE_ENTRY_IDS).forEach(([key,entryId])=>{
+  const field=document.createElement("input");field.type="hidden";field.name=entryId;
+  let value=payload[key]||"";
+  if(key==="Final Answer")value=finalValues[value]||value;
+  if(key==="Favourite Hobby")value=value.replace(/\\s*[📖🎵💃🎮✈️🎨🎬🌿😴].*$/u,"").trim();
+  field.value=value;
+  form.appendChild(field);
+ });
+ document.body.appendChild(form);
+ form.submit();
+ document.getElementById("finalFeedback").textContent="Your answers have been submitted. Thank you for visiting the garden! 🤍";
+ setTimeout(()=>form.remove(),1500);
+});
+renderRiddle();
+</script>
+</body>
+</html>
